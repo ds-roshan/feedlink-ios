@@ -11,6 +11,7 @@ import SwiftUI
 
 @MainActor
 protocol AddFoodInteractor {
+    func createListing(params: [String: Any]) async throws -> FoodListing
 }
 
 extension CoreInteractor: AddFoodInteractor {}
@@ -49,6 +50,7 @@ class AddFoodViewModel {
     var confirmSafeAndFreshChecked: Bool = false
     
     var isPosting: Bool = false
+    var isPosted: Bool = false
     var errorMessage: String?
     
     init(interactor: AddFoodInteractor) {
@@ -86,9 +88,31 @@ class AddFoodViewModel {
         isPosting = true
         defer { isPosting = false }
         
-        // Placeholder submission flow aligned with current architecture.
-        // Wire this to interactor/service when endpoint is ready.
-        try? await Task.sleep(nanoseconds: 600_000_000)
+        let formatter = ISO8601DateFormatter()
+        let expiresAt = formatter.string(from: Date().addingTimeInterval(4 * 3600)) // +4 hours
+        
+        let tags: [String] = [
+            selectedSafetyTag == .human ? "for_humans" : "for_animals",
+            "cooked"
+        ]
+        
+        let params: [String: Any] = [
+            "title": foodName,
+            "description": descriptionText,
+            "quantity": quantity,
+            "tags": tags,
+            "expires_at": expiresAt,
+            "latitude": 27.7172,
+            "longitude": 85.3240,
+            "address": "Thamel, Kathmandu"
+        ]
+        
+        do {
+            let _ = try await interactor.createListing(params: params)
+            isPosted = true
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 }
 

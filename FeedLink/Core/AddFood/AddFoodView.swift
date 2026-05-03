@@ -8,7 +8,7 @@ import PhotosUI
 import SwiftUI
 
 struct AddFoodView: View {
-    
+    @Environment(\.dismiss) private var dismiss
     @State var viewModel: AddFoodViewModel
     @FocusState private var focusedField: Field?
     
@@ -47,6 +47,11 @@ struct AddFoodView: View {
             .onChange(of: viewModel.selectedPhotoItem) { oldValue, newValue in
                 Task {
                     await viewModel.loadSelectedPhoto()
+                }
+            }
+            .onChange(of: viewModel.isPosted) { oldValue, newValue in
+                if newValue {
+                    dismiss()
                 }
             }
         }

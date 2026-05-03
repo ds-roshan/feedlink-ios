@@ -52,6 +52,10 @@ struct CoreInteractor {
         try await foodManager.getDonorListings(status: status)
     }
     
+    func getDonorStats() async throws -> DonorStats {
+        try await foodManager.getDonorStats()
+    }
+    
     func createListing(params: [String: Any]) async throws -> FoodListing {
         try await foodManager.createListing(params: params)
     }

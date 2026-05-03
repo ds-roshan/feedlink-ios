@@ -3,6 +3,7 @@ import Observation
 
 protocol FoodService {
     func getDonorListings(status: String?) async throws -> [FoodListing]
+    func getDonorStats() async throws -> DonorStats
     func createListing(params: [String: Any]) async throws -> FoodListing
     func getNearbyListings(lat: Double, lng: Double, radius: Int, foodType: String?) async throws -> [FoodListing]
     func getListingDetail(id: Int) async throws -> FoodListing
@@ -23,6 +24,12 @@ struct APIFoodService: FoodService {
     func getDonorListings(status: String?) async throws -> [FoodListing] {
         let request = FoodAPIRequest.getDonorListings(status: status)
         let response: BaseResponse<[FoodListing]> = try await requestManager.perform(request)
+        return try response.unwrapData()
+    }
+    
+    func getDonorStats() async throws -> DonorStats {
+        let request = FoodAPIRequest.getDonorStats
+        let response: BaseResponse<DonorStats> = try await requestManager.perform(request)
         return try response.unwrapData()
     }
     
@@ -78,9 +85,12 @@ struct APIFoodService: FoodService {
 struct MockFoodService: FoodService {
     func getDonorListings(status: String?) async throws -> [FoodListing] {
         return [
-            FoodListing(id: 1, title: "Fresh Dal Bhat (30 portions)", description: nil, quantity: "30 portions", foodType: "human", photos: nil, expiresAt: "2026-04-19T14:00:00Z", pickupBefore: "2026-04-19T14:00:00Z", pickupInstructions: nil, status: "active", latitude: nil, longitude: nil, address: nil, distanceKm: nil, donor: UserProfile(id: 1, name: "Kathmandu Kitchen", isVerified: true), claimedBy: nil, createdAt: "2026-04-19T10:00:00Z"),
-            FoodListing(id: 2, title: "Rice & Vegetable Scraps", description: nil, quantity: "5 kg", foodType: "animal", photos: nil, expiresAt: "2026-04-19T18:00:00Z", pickupBefore: "2026-04-19T18:00:00Z", pickupInstructions: nil, status: "active", latitude: nil, longitude: nil, address: nil, distanceKm: nil, donor: UserProfile(id: 1, name: "Kathmandu Kitchen", isVerified: true), claimedBy: nil, createdAt: "2026-04-19T10:00:00Z")
+            FoodListing(id: "1", title: "Fresh Dal Bhat (30 portions)", description: nil, quantity: "30 portions", tags: [FoodTag(slug: "for_humans", name: "For Humans", category: "audience")], photos: nil, expiresAt: "2026-04-19T14:00:00Z", pickupBefore: "2026-04-19T14:00:00Z", pickupInstructions: nil, status: "active", latitude: nil, longitude: nil, location: nil, address: nil, distanceKm: nil, donor: UserProfile(id: "1", name: "Kathmandu Kitchen", isVerified: true, contact: nil), claimedBy: nil, confirmedAt: nil, createdAt: "2026-04-19T10:00:00Z"),
+            FoodListing(id: "2", title: "Rice & Vegetable Scraps", description: nil, quantity: "5 kg", tags: [FoodTag(slug: "for_animals", name: "For Animals", category: "audience")], photos: nil, expiresAt: "2026-04-19T18:00:00Z", pickupBefore: "2026-04-19T18:00:00Z", pickupInstructions: nil, status: "active", latitude: nil, longitude: nil, location: nil, address: nil, distanceKm: nil, donor: UserProfile(id: "1", name: "Kathmandu Kitchen", isVerified: true, contact: nil), claimedBy: nil, confirmedAt: nil, createdAt: "2026-04-19T10:00:00Z")
         ]
+    }
+    func getDonorStats() async throws -> DonorStats {
+        return DonorStats(listingsCompleted: 12, listingsActive: 2, listingsCancelled: 0, listingsExpired: 0, uniqueRecipientsServed: 8)
     }
     func createListing(params: [String: Any]) async throws -> FoodListing { fatalError() }
     func getNearbyListings(lat: Double, lng: Double, radius: Int, foodType: String?) async throws -> [FoodListing] { [] }
@@ -102,6 +112,7 @@ class FoodManager {
     }
     
     func getDonorListings(status: String? = nil) async throws -> [FoodListing] { try await service.getDonorListings(status: status) }
+    func getDonorStats() async throws -> DonorStats { try await service.getDonorStats() }
     func createListing(params: [String: Any]) async throws -> FoodListing { try await service.createListing(params: params) }
     func getNearbyListings(lat: Double, lng: Double, radius: Int = 5, foodType: String? = nil) async throws -> [FoodListing] { try await service.getNearbyListings(lat: lat, lng: lng, radius: radius, foodType: foodType) }
     func getListingDetail(id: Int) async throws -> FoodListing { try await service.getListingDetail(id: id) }

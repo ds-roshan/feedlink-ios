@@ -49,9 +49,11 @@ struct ListingCardView: View {
                         .font(.caption)
                         .foregroundColor(.gray)
                     // Simplified display for now
-                    Text(listing.pickupBefore)
-                        .font(.caption)
-                        .foregroundColor(.gray)
+                    if let pickupBefore = listing.pickupBefore {
+                        Text(pickupBefore)
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                    }
                     Spacer()
                     StatusBadge(text: "Urgent", color: .red)
                 }

@@ -1,7 +1,9 @@
 import SwiftUI
 
 struct HomeView: View {
+    @Environment(CoreBuilder.self) private var builder
     @Bindable var viewModel: HomeViewModel
+    @State private var showAddListing = false
     
     var body: some View {
         NavigationStack {
@@ -12,11 +14,20 @@ struct HomeView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         // Stats Cards
-                        HStack(spacing: 16) {
-                            StatCard(icon: "cube.box", title: "12", subtitle: "Listings Created", color: .green)
-                            StatCard(icon: "arrow.2.squarepath", title: "8", subtitle: "Pickups Completed", color: .orange)
+                        if let stats = viewModel.donorStats {
+                            let totalListings = stats.listingsCompleted + stats.listingsActive + stats.listingsCancelled + stats.listingsExpired
+                            HStack(spacing: 16) {
+                                StatCard(icon: "cube.box", title: "\(totalListings)", subtitle: "Listings Created", color: .green)
+                                StatCard(icon: "arrow.2.squarepath", title: "\(stats.listingsCompleted)", subtitle: "Pickups Completed", color: .orange)
+                            }
+                            .padding(.horizontal)
+                        } else {
+                            HStack(spacing: 16) {
+                                StatCard(icon: "cube.box", title: "-", subtitle: "Listings Created", color: .green)
+                                StatCard(icon: "arrow.2.squarepath", title: "-", subtitle: "Pickups Completed", color: .orange)
+                            }
+                            .padding(.horizontal)
                         }
-                        .padding(.horizontal)
                         
                         // Active Listings Header
                         HStack {
@@ -68,7 +79,7 @@ struct HomeView: View {
                     HStack {
                         Spacer()
                         FloatingActionButton {
-                            // Open add listing
+                            showAddListing = true
                         }
                         .padding()
                         .padding(.bottom, 60) // Above tab bar
@@ -103,6 +114,9 @@ struct HomeView: View {
             }
             .onAppear {
                 viewModel.loadData()
+            }
+            .sheet(isPresented: $showAddListing) {
+                builder.addFoodView()
             }
         }
     }

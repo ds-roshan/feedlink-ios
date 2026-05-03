@@ -33,6 +33,7 @@
 		56C6488B2EFA99F0004DD8A1 /* Exceptions for "FeedLink" folder in "FeedLink" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				EXTRA/API_DOC.md,
 				Info.plist,
 			);
 			target = 56C0EF332EEC054200EABEFF /* FeedLink */;

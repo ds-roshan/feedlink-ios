@@ -4,6 +4,7 @@ import Observation
 @MainActor
 protocol HomeInteractor {
     func getDonorListings(status: String?) async throws -> [FoodListing]
+    func getDonorStats() async throws -> DonorStats
 }
 
 extension CoreInteractor: HomeInteractor {}
@@ -14,6 +15,7 @@ class HomeViewModel {
     let interactor: HomeInteractor
     
     var activeListings: [FoodListing] = []
+    var donorStats: DonorStats?
     var isLoading = false
     var errorMessage: String?
     
@@ -23,13 +25,16 @@ class HomeViewModel {
     
     func loadData() {
         isLoading = true
+        defer { isLoading = false }
         Task {
             do {
-                activeListings = try await interactor.getDonorListings(status: "active")
-                isLoading = false
+                async let listingsTask = interactor.getDonorListings(status: "active")
+                async let statsTask = interactor.getDonorStats()
+                
+                activeListings = try await listingsTask
+                donorStats = try await statsTask
             } catch {
                 errorMessage = error.localizedDescription
-                isLoading = false
             }
         }
     }

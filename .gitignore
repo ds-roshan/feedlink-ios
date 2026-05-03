@@ -4,7 +4,6 @@
 
 ## User settings
 xcuserdata/
-APIConstant.swift
 
 ## Obj-C/Swift specific
 *.hmap
@@ -61,3 +60,6 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+/FeedLink/Networking/api/APIConstant.swift
+/FeedLink/EXTRA
+
