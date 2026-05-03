@@ -84,6 +84,38 @@ struct RegisterView: View {
                     placeholder: "Select a role"
                 )
                 
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 16) {
+                        FormField(
+                            label: "Latitude",
+                            placeholder: "e.g. 27.7172",
+                            text: $viewModel.latitude,
+                            validator: RequiredValidator(fieldName: "Latitude"),
+                            keyboardType: .decimalPad
+                        )
+                        
+                        FormField(
+                            label: "Longitude",
+                            placeholder: "e.g. 85.3240",
+                            text: $viewModel.longitude,
+                            validator: RequiredValidator(fieldName: "Longitude"),
+                            keyboardType: .decimalPad
+                        )
+                    }
+                    
+                    Button(action: {
+                        viewModel.fetchCurrentLocation()
+                    }) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "location.fill")
+                            Text("Use Current Location")
+                        }
+                        .font(.footnote)
+                        .foregroundColor(.green)
+                        .padding(.top, 4)
+                    }
+                }
+                
                 AsyncCallToActionButton(isLoading: viewModel.isLoading, title: "Sign Up") {
                     viewModel.register(path: path)
                 }

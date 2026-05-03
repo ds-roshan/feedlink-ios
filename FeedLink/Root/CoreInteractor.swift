@@ -47,7 +47,40 @@ struct CoreInteractor {
     }
     
     // MARK: - Food Manager
-    func fetchFoods() async throws -> [Food] {
-        try await foodManager.fetchFoods()
+    
+    func getDonorListings(status: String? = nil) async throws -> [FoodListing] {
+        try await foodManager.getDonorListings(status: status)
+    }
+    
+    func createListing(params: [String: Any]) async throws -> FoodListing {
+        try await foodManager.createListing(params: params)
+    }
+    
+    func getNearbyListings(lat: Double, lng: Double, radius: Int = 5, foodType: String? = nil) async throws -> [FoodListing] {
+        try await foodManager.getNearbyListings(lat: lat, lng: lng, radius: radius, foodType: foodType)
+    }
+    
+    func getListingDetail(id: Int) async throws -> FoodListing {
+        try await foodManager.getListingDetail(id: id)
+    }
+    
+    func getClaimsForListing(listingId: Int) async throws -> [Claim] {
+        try await foodManager.getClaimsForListing(listingId: listingId)
+    }
+    
+    func confirmClaim(listingId: Int, claimId: Int) async throws -> Claim {
+        try await foodManager.confirmClaim(listingId: listingId, claimId: claimId)
+    }
+    
+    func rejectClaim(listingId: Int, claimId: Int) async throws -> Claim {
+        try await foodManager.rejectClaim(listingId: listingId, claimId: claimId)
+    }
+    
+    func getRecipientClaims(status: String? = nil) async throws -> [Claim] {
+        try await foodManager.getRecipientClaims(status: status)
+    }
+    
+    func claimListing(listingId: Int, note: String?) async throws -> Claim {
+        try await foodManager.claimListing(listingId: listingId, note: note)
     }
 }

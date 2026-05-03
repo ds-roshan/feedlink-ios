@@ -40,8 +40,24 @@ class CoreBuilder {
         TabBarView()
     }
     
+    func homeView() -> some View {
+        HomeView(viewModel: HomeViewModel(interactor: interactor))
+    }
+    
+    func myListingsView() -> some View {
+        MyListingsView(viewModel: MyListingsViewModel(interactor: interactor))
+    }
+    
     func foodListView() -> some View {
         FoodListView(viewModel: FoodListViewModel(interactor: interactor))
+    }
+    
+    func alertsView() -> some View {
+        AlertsView(viewModel: AlertsViewModel())
+    }
+    
+    func mapView() -> some View {
+        MapView(viewModel: MapViewModel(interactor: interactor))
     }
     
     func profileView() -> some View {

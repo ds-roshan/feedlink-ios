@@ -37,7 +37,8 @@ struct APIAuthService: AuthService {
             contact: contact,
             password: password,
             role: role,
-            location: location
+            location: location,
+            termAccepted: true
         )
         let response: AuthResponse = try await requestManager.perform(requestData)
         return response
