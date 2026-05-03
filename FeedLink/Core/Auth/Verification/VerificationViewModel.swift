@@ -92,6 +92,11 @@ class VerificationViewModel {
                     showAlert = AnyAppAlert(title: response.message)
                     return
                 }
+                guard case let .token(tokenData)? = response.data else {
+                    showAlert = AnyAppAlert(title: "Access token not found!")
+                    return
+                }
+                UserDefaults.accessToken = tokenData.accessToken
                 interactor.updateViewState(showTabbarView: true)
             } catch {
                 showAlert = AnyAppAlert(title: "Failed to verify code. Please try again.")

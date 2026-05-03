@@ -28,6 +28,8 @@ class RegisterViewModel {
     var contact: String = ""
     var password: String = ""
     var role: UserRole?
+    var latitude: String = ""
+    var longitude: String = ""
     
     init(interactor: RegisterInteractor) {
         self.interactor = interactor
@@ -50,7 +52,9 @@ class RegisterViewModel {
                     MinLengthValidator(minLength: 6, fieldName: "Password"),
                 ]
             ).validate(password),
-            SelectionRequiredValidator(fieldName: "Role").validate(role?.rawValue ?? "")
+            SelectionRequiredValidator(fieldName: "Role").validate(role?.rawValue ?? ""),
+            RequiredValidator(fieldName: "Latitude").validate(latitude),
+            RequiredValidator(fieldName: "Longitude").validate(longitude)
         ]
         
         guard validators.allSatisfy({ $0 == nil}) else {
@@ -64,7 +68,13 @@ class RegisterViewModel {
             defer { isLoading = false }
             do {
                 guard let role = role else { return }
-                let response = try await interactor.register(name: name, email: email, contact: contact, password: password, role: role.rawValue, location: (lat: 27.7103, long: 85.3222))
+                
+                guard let latDouble = Double(latitude), let longDouble = Double(longitude) else {
+                    showAlert = AnyAppAlert(title: "Please enter valid coordinates")
+                    return
+                }
+                
+                let response = try await interactor.register(name: name, email: email, contact: contact, password: password, role: role.rawValue, location: (lat: latDouble, long: longDouble))
                 guard response.statusCode == 201 else {
                     showAlert = AnyAppAlert(title: response.message)
                     return
@@ -76,4 +86,9 @@ class RegisterViewModel {
         }
     }
     
+    func fetchCurrentLocation() {
+        // Mocking for now. In a real app, integrate CoreLocation here.
+        latitude = "27.7172"
+        longitude = "85.3240"
+    }
 }

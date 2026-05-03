@@ -68,11 +68,11 @@ class LoginViewModel {
                     path.append(.verification(email: email))
                     return
                 }
-                guard let accessToken = response.data else {
+                guard case let .token(tokenData)? = response.data else {
                     showAlert = AnyAppAlert(title: "Access token not found!")
                     return
                 }
-                UserDefaults.accessToken = accessToken
+                UserDefaults.accessToken = tokenData.accessToken
                 interactor.updateViewState(showTabbarView: true)
                 
             } catch {

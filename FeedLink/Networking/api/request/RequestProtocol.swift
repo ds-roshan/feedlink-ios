@@ -43,7 +43,7 @@ extension RequestProtocol {
     
     func createUrlRequest(authToken: String) throws -> URLRequest {
         var components = URLComponents()
-        components.scheme = "http"
+        components.scheme = "https"
         components.host = host
         components.path = "/api" + path
         

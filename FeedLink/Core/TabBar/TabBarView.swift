@@ -12,19 +12,32 @@ struct TabBarView: View {
     
     var body: some View {
         TabView {
-            builder.foodListView()
+            builder.homeView()
                 .tabItem {
-                    Label("Food List", systemImage: "fork.knife.circle.fill")
+                    Label("Home", systemImage: "house")
                 }
-            builder.addFoodView()
+            
+            builder.myListingsView()
                 .tabItem {
-                    Label("Add Food", systemImage: "plus.circle.fill")
+                    Label("Listings", systemImage: "list.bullet.rectangle")
                 }
+            
+            builder.mapView()
+                .tabItem {
+                    Label("Map", systemImage: "mappin.and.ellipse")
+                }
+                
+            builder.alertsView()
+                .tabItem {
+                    Label("Alerts", systemImage: "bell")
+                }
+            
             builder.profileView()
                 .tabItem {
-                    Label("Profile", systemImage: "person.fill")
+                    Label("Profile", systemImage: "person")
                 }
         }
+        .tint(.green)
     }
 }
 
